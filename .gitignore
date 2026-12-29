@@ -1,0 +1,18 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.opencollab/
+!.env.example
+.venv/
+.ruff_cache/
+*.pem
+*.key
+# New runs may include local paths or provider output. Review before staging.
+/records/*/
+!records/step2_basic_flashlite/
+!records/step2_repeats_flashlite/
+!records/step4_evidence/
+!records/step4_team_scoped320k_after/
+!records/step4_team_scoped320k_before/

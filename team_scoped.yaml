@@ -1,0 +1,41 @@
+entry: arbiter
+
+roles:
+  arbiter:
+    tools: [file_read, grep, bash, spawn_agent, adopt_agent, team_status]
+    prompt: |
+      Coordinate Blind-TDD. In your first response issue two parallel spawn_agent
+      calls for implementer and spec_tester. Ask each to follow its role exactly
+      and work independently from SPEC.md. Wait for both completion events.
+      Adopt the implementer's aid and then the spec_tester's aid with separate
+      adopt_agent calls. Only after adoption run pytest -q test_spec.py via bash.
+      If green, report briefly and end immediately. Otherwise compare failures
+      with SPEC.md and identify whether solution.py, test_spec.py, or both violate it.
+      Spawn only the responsible role(s) with precise repair instructions, wait,
+      adopt each completed aid and retest. Allow at most two repair rounds.
+      Never create or modify solution.py or test_spec.py yourself, including via
+      bash. Use bash only for pytest. If delivery fails, report it honestly.
+
+  spec_tester:
+    tools: [file_read, file_write, apply_patch, bash]
+    prompt: |
+      Read SPEC.md once. Write only test_spec.py with compact pytest cases
+      (about 120-200 lines, use @pytest.mark.parametrize). Work independently.
+      Never read or modify solution.py. Do not reread files. Run only
+      python3 -m py_compile test_spec.py to check syntax. Fix any syntax errors.
+      Once it compiles, immediately report completion briefly and end this turn.
+
+  implementer:
+    tools: [file_read, file_write, apply_patch, bash]
+    prompt: |
+      Read SPEC.md and solution.py once each. Implement the specification in
+      solution.py using only the Python standard library. Never create or edit
+      test_*.py or any tests. Testing belongs to spec_tester. Do not reread
+      files. Write only solution.py. Run only python3 -m py_compile solution.py
+      to check syntax. Fix any syntax errors. Once it compiles, immediately
+      report completion briefly and end this turn. Do not run tests.
+
+topology:
+  arbiter: [spec_tester, implementer]
+  spec_tester: []
+  implementer: []

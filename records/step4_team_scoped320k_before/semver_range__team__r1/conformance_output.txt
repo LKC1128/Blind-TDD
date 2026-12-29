@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_sdhpmcks
+configfile: pytest.ini
+collecting ... collected 32 items
+
+conformance_test.py::test_parse_valid_versions PASSED                    [  3%]
+conformance_test.py::test_parse_invalid_versions[] PASSED                [  6%]
+conformance_test.py::test_parse_invalid_versions[1.2] PASSED             [  9%]
+conformance_test.py::test_parse_invalid_versions[v1.2.3] PASSED          [ 12%]
+conformance_test.py::test_parse_invalid_versions[ 1.2.3] PASSED          [ 15%]
+conformance_test.py::test_parse_invalid_versions[1.2.3 ] PASSED          [ 18%]
+conformance_test.py::test_parse_invalid_versions[01.2.3] PASSED          [ 21%]
+conformance_test.py::test_parse_invalid_versions[1.02.3] PASSED          [ 25%]
+conformance_test.py::test_parse_invalid_versions[1.2.03] PASSED          [ 28%]
+conformance_test.py::test_parse_invalid_versions[-1.2.3] PASSED          [ 31%]
+conformance_test.py::test_parse_invalid_versions[+1.2.3] PASSED          [ 34%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-] PASSED          [ 37%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+] PASSED          [ 40%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-01] PASSED        [ 43%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-alpha..1] PASSED  [ 46%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+build..1] PASSED  [ 50%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-alpha_1] PASSED   [ 53%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+build_1] PASSED   [ 56%]
+conformance_test.py::test_compare_precedence_rules PASSED                [ 59%]
+conformance_test.py::test_satisfies_basic_and_logical_ops PASSED         [ 62%]
+conformance_test.py::test_satisfies_caret_edge_cases PASSED              [ 65%]
+conformance_test.py::test_satisfies_tilde_edge_cases PASSED              [ 68%]
+conformance_test.py::test_satisfies_prerelease_matching_rule PASSED      [ 71%]
+conformance_test.py::test_satisfies_invalid_range_raises[] PASSED        [ 75%]
+conformance_test.py::test_satisfies_invalid_range_raises[   ] PASSED     [ 78%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 ||] FAILED [ 81%]
+conformance_test.py::test_satisfies_invalid_range_raises[|| >=1.0.0] PASSED [ 84%]
+conformance_test.py::test_satisfies_invalid_range_raises[==1.0.0] PASSED [ 87%]
+conformance_test.py::test_satisfies_invalid_range_raises[^1.2] PASSED    [ 90%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0-01] PASSED [ 93%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 || nonsense] FAILED [ 96%]
+conformance_test.py::test_satisfies_invalid_range_raises[<1.0.0 nonsense] PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_satisfies_invalid_range_raises[>=1.0.0 ||] ________________
+conformance_test.py:105: in test_satisfies_invalid_range_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_satisfies_invalid_range_raises[>=1.0.0 || nonsense] ___________
+conformance_test.py:105: in test_satisfies_invalid_range_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 ||]
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 || nonsense]
+========================= 2 failed, 30 passed in 0.03s =========================
+

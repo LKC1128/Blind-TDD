@@ -1,0 +1,242 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_pu89t3ci
+configfile: pytest.ini
+collecting ... collected 26 items
+
+conformance_test.py::test_ranges[*-10.0.0] FAILED                        [  3%]
+conformance_test.py::test_ranges[>=1.0.0, <10.0.0, !=2.0.0-1.0.0] FAILED [  7%]
+conformance_test.py::test_ranges[>1.0.0,<=2.0.0-2.0.0] FAILED            [ 11%]
+conformance_test.py::test_ranges[==1.0.0-1.0.0] FAILED                   [ 15%]
+conformance_test.py::test_ranges[^1.0.0-1.9.0] FAILED                    [ 19%]
+conformance_test.py::test_ranges[^0.2.1-0.2.9] FAILED                    [ 23%]
+conformance_test.py::test_ranges[^0.0.1-0.0.1] FAILED                    [ 26%]
+conformance_test.py::test_ranges[^0.0.0-0.0.0] FAILED                    [ 30%]
+conformance_test.py::test_graph[registry0-roots0-want0] FAILED           [ 34%]
+conformance_test.py::test_graph[registry1-roots1-None] FAILED            [ 38%]
+conformance_test.py::test_graph[registry2-roots2-want2] FAILED           [ 42%]
+conformance_test.py::test_graph[registry3-roots3-want3] FAILED           [ 46%]
+conformance_test.py::test_graph[registry4-roots4-want4] FAILED           [ 50%]
+conformance_test.py::test_graph[registry5-roots5-want5] FAILED           [ 53%]
+conformance_test.py::test_graph[registry6-roots6-None] FAILED            [ 57%]
+conformance_test.py::test_graph[registry7-roots7-want7] FAILED           [ 61%]
+conformance_test.py::test_graph[registry8-roots8-want8] FAILED           [ 65%]
+conformance_test.py::test_graph[registry9-roots9-want9] FAILED           [ 69%]
+conformance_test.py::test_graph[registry10-roots10-want10] FAILED        [ 73%]
+conformance_test.py::test_graph[registry11-roots11-want11] FAILED        [ 76%]
+conformance_test.py::test_graph[registry12-roots12-want12] FAILED        [ 80%]
+conformance_test.py::test_graph[registry13-roots13-want13] FAILED        [ 84%]
+conformance_test.py::test_graph[registry14-roots14-want14] FAILED        [ 88%]
+conformance_test.py::test_graph[registry15-roots15-want15] FAILED        [ 92%]
+conformance_test.py::test_graph[registry16-roots16-None] FAILED          [ 96%]
+conformance_test.py::test_graph[registry17-roots17-want17] FAILED        [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_ranges[*-10.0.0] _____________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_ranges[>=1.0.0, <10.0.0, !=2.0.0-1.0.0] _________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_ranges[>1.0.0,<=2.0.0-2.0.0] _______________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_ranges[==1.0.0-1.0.0] __________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_ranges[^1.0.0-1.9.0] ___________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_ranges[^0.2.1-0.2.9] ___________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_ranges[^0.0.1-0.0.1] ___________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_ranges[^0.0.0-0.0.0] ___________________________
+conformance_test.py:17: in test_ranges
+    assert resolve({'p':dict.fromkeys(versions,{})},{'p':constraint})=={'p':version}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry0-roots0-want0] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry1-roots1-None] _______________________
+conformance_test.py:45: in test_graph
+    resolve(*args)
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry2-roots2-want2] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry3-roots3-want3] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry4-roots4-want4] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry5-roots5-want5] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry6-roots6-None] _______________________
+conformance_test.py:45: in test_graph
+    resolve(*args)
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry7-roots7-want7] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry8-roots8-want8] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_graph[registry9-roots9-want9] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry10-roots10-want10] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry11-roots11-want11] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry12-roots12-want12] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry13-roots13-want13] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry14-roots14-want14] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry15-roots15-want15] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_graph[registry16-roots16-None] ______________________
+conformance_test.py:45: in test_graph
+    resolve(*args)
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_graph[registry17-roots17-want17] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:2: in resolve
+    raise NotImplementedError
+E   NotImplementedError
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_ranges[*-10.0.0] - NotImplementedError
+FAILED conformance_test.py::test_ranges[>=1.0.0, <10.0.0, !=2.0.0-1.0.0] - No...
+FAILED conformance_test.py::test_ranges[>1.0.0,<=2.0.0-2.0.0] - NotImplemente...
+FAILED conformance_test.py::test_ranges[==1.0.0-1.0.0] - NotImplementedError
+FAILED conformance_test.py::test_ranges[^1.0.0-1.9.0] - NotImplementedError
+FAILED conformance_test.py::test_ranges[^0.2.1-0.2.9] - NotImplementedError
+FAILED conformance_test.py::test_ranges[^0.0.1-0.0.1] - NotImplementedError
+FAILED conformance_test.py::test_ranges[^0.0.0-0.0.0] - NotImplementedError
+FAILED conformance_test.py::test_graph[registry0-roots0-want0] - NotImplement...
+FAILED conformance_test.py::test_graph[registry1-roots1-None] - NotImplemente...
+FAILED conformance_test.py::test_graph[registry2-roots2-want2] - NotImplement...
+FAILED conformance_test.py::test_graph[registry3-roots3-want3] - NotImplement...
+FAILED conformance_test.py::test_graph[registry4-roots4-want4] - NotImplement...
+FAILED conformance_test.py::test_graph[registry5-roots5-want5] - NotImplement...
+FAILED conformance_test.py::test_graph[registry6-roots6-None] - NotImplemente...
+FAILED conformance_test.py::test_graph[registry7-roots7-want7] - NotImplement...
+FAILED conformance_test.py::test_graph[registry8-roots8-want8] - NotImplement...
+FAILED conformance_test.py::test_graph[registry9-roots9-want9] - NotImplement...
+FAILED conformance_test.py::test_graph[registry10-roots10-want10] - NotImplem...
+FAILED conformance_test.py::test_graph[registry11-roots11-want11] - NotImplem...
+FAILED conformance_test.py::test_graph[registry12-roots12-want12] - NotImplem...
+FAILED conformance_test.py::test_graph[registry13-roots13-want13] - NotImplem...
+FAILED conformance_test.py::test_graph[registry14-roots14-want14] - NotImplem...
+FAILED conformance_test.py::test_graph[registry15-roots15-want15] - NotImplem...
+FAILED conformance_test.py::test_graph[registry16-roots16-None] - NotImplemen...
+FAILED conformance_test.py::test_graph[registry17-roots17-want17] - NotImplem...
+============================== 26 failed in 0.05s ==============================
+

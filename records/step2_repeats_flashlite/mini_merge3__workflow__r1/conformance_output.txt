@@ -1,0 +1,94 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_d14csqtc
+configfile: pytest.ini
+collecting ... collected 27 items
+
+conformance_test.py::test_regions[---] PASSED                            [  3%]
+conformance_test.py::test_regions[abc-abc-abc-abc] PASSED                [  7%]
+conformance_test.py::test_regions[abc-ac-abc-ac] PASSED                  [ 11%]
+conformance_test.py::test_regions[abc-ac-ac-ac] PASSED                   [ 14%]
+conformance_test.py::test_regions[ab-axb-axb-axb] PASSED                 [ 18%]
+conformance_test.py::test_regions[ab-xb-ay-xy] PASSED                    [ 22%]
+conformance_test.py::test_regions[abc-ac-aby-ay] PASSED                  [ 25%]
+conformance_test.py::test_regions[abc-axbc-ayc-axyc] FAILED              [ 29%]
+conformance_test.py::test_regions[abc-axbc-ybc-yxbc] FAILED              [ 33%]
+conformance_test.py::test_regions[abc-xbc-aby-xby] PASSED                [ 37%]
+conformance_test.py::test_regions[abc-xby-xbz-xb<<<<<<< OURS\ny\n=======\nz\n>>>>>>> THEIRS\n] PASSED [ 40%]
+conformance_test.py::test_regions[ab-axb-ayb-a<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nb] PASSED [ 44%]
+conformance_test.py::test_regions[abc-ac-axc-a<<<<<<< OURS\n=======\nx\n>>>>>>> THEIRS\nc] PASSED [ 48%]
+conformance_test.py::test_regions[abcd-ad-abxcd-a<<<<<<< OURS\n=======\nb\nx\nc\n>>>>>>> THEIRS\nd] PASSED [ 51%]
+conformance_test.py::test_regions[abcd-xd-ay-<<<<<<< OURS\nx\nd\n=======\na\ny\n>>>>>>> THEIRS\n] PASSED [ 55%]
+conformance_test.py::test_regions[abcde-axcze-aye-a<<<<<<< OURS\nx\nc\nz\n=======\ny\n>>>>>>> THEIRS\ne] PASSED [ 59%]
+conformance_test.py::test_regions[abc-apxqc-apyqc-ap<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nqc] PASSED [ 62%]
+conformance_test.py::test_regions[-pxq-pq-p<<<<<<< OURS\nx\n=======\n>>>>>>> THEIRS\nq] PASSED [ 66%]
+conformance_test.py::test_regions[abc-xby-ubv-<<<<<<< OURS\nx\n=======\nu\n>>>>>>> THEIRS\nb<<<<<<< OURS\ny\n=======\nv\n>>>>>>> THEIRS\n] PASSED [ 70%]
+conformance_test.py::test_regions[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay] PASSED [ 74%]
+conformance_test.py::test_exact[x-x-y-y] PASSED                          [ 77%]
+conformance_test.py::test_exact[x\n-x-x-x] PASSED                        [ 81%]
+conformance_test.py::test_exact[-a--a] PASSED                            [ 85%]
+conformance_test.py::test_exact[a\nb-x\nb-a\ny-x\ny] PASSED              [ 88%]
+conformance_test.py::test_exact[a-a\n-a-a\n] PASSED                      [ 92%]
+conformance_test.py::test_diff3 FAILED                                   [ 96%]
+conformance_test.py::test_unterminated_insertions FAILED                 [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_regions[abc-axbc-ayc-axyc] ________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+E   AssertionError: assert ('a\nx\n<<<<<...S\nc\n', True) == ('a\nx\ny\nc\n', False)
+E     
+E     At index 0 diff: 'a\nx\n<<<<<<< OURS\nx\nb\n=======\ny\n>>>>>>> THEIRS\nc\n' != 'a\nx\ny\nc\n'
+E     
+E     Full diff:
+E       (
+E           'a\n'
+E           'x\n'...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+_______________________ test_regions[abc-axbc-ybc-yxbc] ________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+E   AssertionError: assert ('<<<<<<< OUR...b\nc\n', True) == ('y\nx\nb\nc\n', False)
+E     
+E     At index 0 diff: '<<<<<<< OURS\na\nx\n=======\ny\n>>>>>>> THEIRS\nx\nb\nc\n' != 'y\nx\nb\nc\n'
+E     
+E     Full diff:
+E       (
+E     +     '<<<<<<< OURS\n'
+E     +     'a\n'...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+__________________________________ test_diff3 __________________________________
+conformance_test.py:41: in test_diff3
+    assert merge3('old','p\nx\nq','p\ny\nq',ours_label='L',theirs_label='R',base_label='ancestor') == (
+E   AssertionError: assert ('p\n<<<<<<< ...> R\nq', True) == ('p\n<<<<<<< ...> R\nq', True)
+E     
+E     At index 0 diff: 'p\n<<<<<<< L\nx\n||||||| ancestor\nold=======\ny\n>>>>>>> R\nq' != 'p\n<<<<<<< L\nx\n||||||| ancestor\nold\n=======\ny\n>>>>>>> R\nq'
+E     
+E     Full diff:
+E       (
+E           'p\n'
+E           '<<<<<<< L\n'...
+E     
+E     ...Full output truncated (11 lines hidden), use '-vv' to show
+_________________________ test_unterminated_insertions _________________________
+conformance_test.py:45: in test_unterminated_insertions
+    assert merge3('','left','right',base_label='B') == (
+E   AssertionError: assert ('<<<<<<< OUR...EIRS\n', True) == ('<<<<<<< OUR...EIRS\n', True)
+E     
+E     At index 0 diff: '<<<<<<< OURS\nleft||||||| B\n=======\nright>>>>>>> THEIRS\n' != '<<<<<<< OURS\nleft\n||||||| B\n=======\nright\n>>>>>>> THEIRS\n'
+E     
+E     Full diff:
+E       (
+E           '<<<<<<< OURS\n'
+E     -     'left\n'...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_regions[abc-axbc-ayc-axyc] - AssertionError:...
+FAILED conformance_test.py::test_regions[abc-axbc-ybc-yxbc] - AssertionError:...
+FAILED conformance_test.py::test_diff3 - AssertionError: assert ('p\n<<<<<<< ...
+FAILED conformance_test.py::test_unterminated_insertions - AssertionError: as...
+========================= 4 failed, 23 passed in 0.03s =========================
+

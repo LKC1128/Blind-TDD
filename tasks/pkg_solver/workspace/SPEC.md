@@ -1,0 +1,11 @@
+# Package resolution
+
+Implement resolve(registry, requirements) in solution.py using the standard library. Return a fresh mapping from selected real package names to version strings. Leave inputs unchanged. Raise ValueError if no solution exists. All inputs are well formed.
+
+registry maps real names to dictionaries mapping available versions to metadata dictionaries. Metadata fields are optional, defaulting to empty mappings. "requires" and "conflicts" map names to constraints, as does the root requirements dictionary. "provides" maps virtual names to advertised version strings. Names are case sensitive, real and virtual namespaces are disjoint. A missing name has no candidates.
+
+Versions are canonical three-component unsigned decimal strings without leading zeros except zero itself, compared numerically. Constraints are comma-separated conjunctions of clauses with optional surrounding spaces. A clause is * or an operator immediately followed by a version. Operators == != < <= > >= have their usual meanings. ^ includes its lower bound and excludes the next version obtained by incrementing the first nonzero component (last component for all zeros) and resetting following components to zero.
+
+At most one version per real name may be installed. A requirement needs one selected real version or one advertised version matching the entire constraint. Different virtual requirements may use different providers. Any matching conflict declared by either of two distinct selected packages forbids the pair, including conflicts against advertised versions. Cycles are allowed if all obligations hold.
+
+Resolve ties by the following ordered search semantics. Start empty with root obligations in ascending name order. Consume the first pending obligation. If already satisfied, continue without additions. Otherwise consider matching real candidates by descending version. For virtual names order by descending advertised version, then ascending real name, then descending real version. For each compatible addition append its requirements in ascending name order to the end of the pending queue. The first complete valid branch in depth-first order wins. An unsuccessful branch contributes no selections or obligations. Only add packages needed by a pending obligation. This preference does not minimize total package count across branches.

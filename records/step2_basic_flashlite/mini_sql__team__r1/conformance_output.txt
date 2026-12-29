@@ -1,0 +1,282 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_2lv9u05w
+configfile: pytest.ini
+collecting ... collected 31 items
+
+conformance_test.py::test_query[select id from a-want0] FAILED           [  3%]
+conformance_test.py::test_query[select s from words where s = 'it''s AND'-want1] FAILED [  6%]
+conformance_test.py::test_query[select id from a where not (x=2 or g='a')-want2] FAILED [  9%]
+conformance_test.py::test_query[select id from a where x not in (4,null)-want3] FAILED [ 12%]
+conformance_test.py::test_query[select id from a where x in (null,2) or x>3 and id!=3-want4] FAILED [ 16%]
+conformance_test.py::test_query[select id from a where not (x<>2 and id<3)-want5] FAILED [ 19%]
+conformance_test.py::test_query[select id from a where x is null and id is not null-want6] FAILED [ 22%]
+conformance_test.py::test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7] FAILED [ 25%]
+conformance_test.py::test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8] FAILED [ 29%]
+conformance_test.py::test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9] FAILED [ 32%]
+conformance_test.py::test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10] FAILED [ 35%]
+conformance_test.py::test_query[select count(*),count(v),sum(v),avg(v),min(v),max(v) from z-want11] FAILED [ 38%]
+conformance_test.py::test_query[select count(*) from z group by id-want12] FAILED [ 41%]
+conformance_test.py::test_query[select count(*) from a where x<-1 having count(x)=0-want13] FAILED [ 45%]
+conformance_test.py::test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14] FAILED [ 48%]
+conformance_test.py::test_query[select g from a group by g having not(sum(x)=6)-want15] FAILED [ 51%]
+conformance_test.py::test_query[select distinct x from a order by x desc-want16] FAILED [ 54%]
+conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] FAILED [ 58%]
+conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18] FAILED [ 61%]
+conformance_test.py::test_query[select x as id from a order by id limit 2-want19] FAILED [ 64%]
+conformance_test.py::test_query[select id from a limit 0-want20] FAILED  [ 67%]
+conformance_test.py::test_query[select min(x),max(x),avg(x) from a-want21] FAILED [ 70%]
+conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] FAILED [ 74%]
+conformance_test.py::test_binding[select id from a inner join z on a.id=z.id] FAILED [ 77%]
+conformance_test.py::test_binding[select a.id from a as t] FAILED        [ 80%]
+conformance_test.py::test_binding[select missing from z] FAILED          [ 83%]
+conformance_test.py::test_binding[select x,count(*) from a] FAILED       [ 87%]
+conformance_test.py::test_binding[select x from a group by g] FAILED     [ 90%]
+conformance_test.py::test_binding[select g from a group by g having id>2] FAILED [ 93%]
+conformance_test.py::test_binding[select count(*) from z order by id] FAILED [ 96%]
+conformance_test.py::test_binding[select a.id from a left join b on id=b.id] FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_query[select id from a-want0] ______________________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________ test_query[select s from words where s = 'it''s AND'-want1] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________ test_query[select id from a where not (x=2 or g='a')-want2] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+__________ test_query[select id from a where x not in (4,null)-want3] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+___ test_query[select id from a where x in (null,2) or x>3 and id!=3-want4] ____
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________ test_query[select id from a where not (x<>2 and id<3)-want5] _________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____ test_query[select id from a where x is null and id is not null-want6] _____
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_______ test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7] _______
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select count(*),count(v),sum(v),avg(v),min(v),max(v) from z-want11] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____________ test_query[select count(*) from z group by id-want12] _____________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____ test_query[select count(*) from a where x<-1 having count(x)=0-want13] ____
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+______ test_query[select g from a group by g having not(sum(x)=6)-want15] ______
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________ test_query[select distinct x from a order by x desc-want16] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select id from a order by x desc nulls last,id desc offset 2-want18] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________ test_query[select x as id from a order by id limit 2-want19] _________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_query[select id from a limit 0-want20] __________________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____________ test_query[select min(x),max(x),avg(x) from a-want21] _____________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_ test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+___________ test_binding[select id from a inner join z on a.id=z.id] ___________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_binding[select a.id from a as t] _____________________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_binding[select missing from z] ______________________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_binding[select x,count(*) from a] ____________________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_binding[select x from a group by g] ___________________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_____________ test_binding[select g from a group by g having id>2] _____________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+_______________ test_binding[select count(*) from z order by id] _______________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+___________ test_binding[select a.id from a left join b on id=b.id] ____________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:2: in execute_sql
+    raise NotImplementedError
+E   NotImplementedError
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_query[select id from a-want0] - NotImplement...
+FAILED conformance_test.py::test_query[select s from words where s = 'it''s AND'-want1]
+FAILED conformance_test.py::test_query[select id from a where not (x=2 or g='a')-want2]
+FAILED conformance_test.py::test_query[select id from a where x not in (4,null)-want3]
+FAILED conformance_test.py::test_query[select id from a where x in (null,2) or x>3 and id!=3-want4]
+FAILED conformance_test.py::test_query[select id from a where not (x<>2 and id<3)-want5]
+FAILED conformance_test.py::test_query[select id from a where x is null and id is not null-want6]
+FAILED conformance_test.py::test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7]
+FAILED conformance_test.py::test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8]
+FAILED conformance_test.py::test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9]
+FAILED conformance_test.py::test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10]
+FAILED conformance_test.py::test_query[select count(*),count(v),sum(v),avg(v),min(v),max(v) from z-want11]
+FAILED conformance_test.py::test_query[select count(*) from z group by id-want12]
+FAILED conformance_test.py::test_query[select count(*) from a where x<-1 having count(x)=0-want13]
+FAILED conformance_test.py::test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14]
+FAILED conformance_test.py::test_query[select g from a group by g having not(sum(x)=6)-want15]
+FAILED conformance_test.py::test_query[select distinct x from a order by x desc-want16]
+FAILED conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17]
+FAILED conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18]
+FAILED conformance_test.py::test_query[select x as id from a order by id limit 2-want19]
+FAILED conformance_test.py::test_query[select id from a limit 0-want20] - Not...
+FAILED conformance_test.py::test_query[select min(x),max(x),avg(x) from a-want21]
+FAILED conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22]
+FAILED conformance_test.py::test_binding[select id from a inner join z on a.id=z.id]
+FAILED conformance_test.py::test_binding[select a.id from a as t] - NotImplem...
+FAILED conformance_test.py::test_binding[select missing from z] - NotImplemen...
+FAILED conformance_test.py::test_binding[select x,count(*) from a] - NotImple...
+FAILED conformance_test.py::test_binding[select x from a group by g] - NotImp...
+FAILED conformance_test.py::test_binding[select g from a group by g having id>2]
+FAILED conformance_test.py::test_binding[select count(*) from z order by id]
+FAILED conformance_test.py::test_binding[select a.id from a left join b on id=b.id]
+============================== 31 failed in 0.05s ==============================
+

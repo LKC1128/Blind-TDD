@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_75157q0x
+configfile: pytest.ini
+collecting ... collected 31 items
+
+conformance_test.py::test_parse_basic_and_sunday_normalization PASSED    [  3%]
+conformance_test.py::test_parse_wild_flags_are_literal_star_only PASSED  [  6%]
+conformance_test.py::test_parse_invalid_raises[] PASSED                  [  9%]
+conformance_test.py::test_parse_invalid_raises[* * * *] PASSED           [ 12%]
+conformance_test.py::test_parse_invalid_raises[* * * * * *] PASSED       [ 16%]
+conformance_test.py::test_parse_invalid_raises[60 * * * *] PASSED        [ 19%]
+conformance_test.py::test_parse_invalid_raises[* 24 * * *] PASSED        [ 22%]
+conformance_test.py::test_parse_invalid_raises[* * 0 * *] PASSED         [ 25%]
+conformance_test.py::test_parse_invalid_raises[* * 32 * *] PASSED        [ 29%]
+conformance_test.py::test_parse_invalid_raises[* * * 0 *] PASSED         [ 32%]
+conformance_test.py::test_parse_invalid_raises[* * * 13 *] PASSED        [ 35%]
+conformance_test.py::test_parse_invalid_raises[* * * * 8] PASSED         [ 38%]
+conformance_test.py::test_parse_invalid_raises[*/0 * * * *] PASSED       [ 41%]
+conformance_test.py::test_parse_invalid_raises[*/-1 * * * *] PASSED      [ 45%]
+conformance_test.py::test_parse_invalid_raises[5/10 * * * *] FAILED      [ 48%]
+conformance_test.py::test_parse_invalid_raises[10-5 * * * *] PASSED      [ 51%]
+conformance_test.py::test_parse_invalid_raises[1,,2 * * * *] PASSED      [ 54%]
+conformance_test.py::test_parse_invalid_raises[,1 * * * *] PASSED        [ 58%]
+conformance_test.py::test_parse_invalid_raises[0 0 * JAN *] PASSED       [ 61%]
+conformance_test.py::test_parse_invalid_raises[0 0 * * MON] PASSED       [ 64%]
+conformance_test.py::test_parse_invalid_raises[+1 * * * *] PASSED        [ 67%]
+conformance_test.py::test_next_run_strictly_after_and_tz_preserved PASSED [ 70%]
+conformance_test.py::test_next_run_vixie_dom_dow_or_semantics PASSED     [ 74%]
+conformance_test.py::test_next_run_sunday_as_7 PASSED                    [ 77%]
+conformance_test.py::test_next_run_leap_year_and_century_skip PASSED     [ 80%]
+conformance_test.py::test_next_run_month_end_rollover PASSED             [ 83%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 2 *] PASSED [ 87%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 30 2 *] PASSED [ 90%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 4 *] PASSED [ 93%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 6,9,11 *] PASSED [ 96%]
+conformance_test.py::test_next_run_non_datetime_raises_type_error PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_parse_invalid_raises[5/10 * * * *] ____________________
+conformance_test.py:51: in test_parse_invalid_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_parse_invalid_raises[5/10 * * * *] - Failed:...
+========================= 1 failed, 30 passed in 0.02s =========================
+

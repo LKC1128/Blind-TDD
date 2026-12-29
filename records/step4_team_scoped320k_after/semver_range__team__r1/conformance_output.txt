@@ -1,0 +1,273 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_2rre7icr
+configfile: pytest.ini
+collecting ... collected 32 items
+
+conformance_test.py::test_parse_valid_versions FAILED                    [  3%]
+conformance_test.py::test_parse_invalid_versions[] FAILED                [  6%]
+conformance_test.py::test_parse_invalid_versions[1.2] FAILED             [  9%]
+conformance_test.py::test_parse_invalid_versions[v1.2.3] FAILED          [ 12%]
+conformance_test.py::test_parse_invalid_versions[ 1.2.3] FAILED          [ 15%]
+conformance_test.py::test_parse_invalid_versions[1.2.3 ] FAILED          [ 18%]
+conformance_test.py::test_parse_invalid_versions[01.2.3] FAILED          [ 21%]
+conformance_test.py::test_parse_invalid_versions[1.02.3] FAILED          [ 25%]
+conformance_test.py::test_parse_invalid_versions[1.2.03] FAILED          [ 28%]
+conformance_test.py::test_parse_invalid_versions[-1.2.3] FAILED          [ 31%]
+conformance_test.py::test_parse_invalid_versions[+1.2.3] FAILED          [ 34%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-] FAILED          [ 37%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+] FAILED          [ 40%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-01] FAILED        [ 43%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-alpha..1] FAILED  [ 46%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+build..1] FAILED  [ 50%]
+conformance_test.py::test_parse_invalid_versions[1.2.3-alpha_1] FAILED   [ 53%]
+conformance_test.py::test_parse_invalid_versions[1.2.3+build_1] FAILED   [ 56%]
+conformance_test.py::test_compare_precedence_rules FAILED                [ 59%]
+conformance_test.py::test_satisfies_basic_and_logical_ops FAILED         [ 62%]
+conformance_test.py::test_satisfies_caret_edge_cases FAILED              [ 65%]
+conformance_test.py::test_satisfies_tilde_edge_cases FAILED              [ 68%]
+conformance_test.py::test_satisfies_prerelease_matching_rule FAILED      [ 71%]
+conformance_test.py::test_satisfies_invalid_range_raises[] FAILED        [ 75%]
+conformance_test.py::test_satisfies_invalid_range_raises[   ] FAILED     [ 78%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 ||] FAILED [ 81%]
+conformance_test.py::test_satisfies_invalid_range_raises[|| >=1.0.0] FAILED [ 84%]
+conformance_test.py::test_satisfies_invalid_range_raises[==1.0.0] FAILED [ 87%]
+conformance_test.py::test_satisfies_invalid_range_raises[^1.2] FAILED    [ 90%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0-01] FAILED [ 93%]
+conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 || nonsense] FAILED [ 96%]
+conformance_test.py::test_satisfies_invalid_range_raises[<1.0.0 nonsense] FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_parse_valid_versions ___________________________
+conformance_test.py:6: in test_parse_valid_versions
+    assert parse_version("0.0.0") == (0, 0, 0, (), "")
+           ^^^^^^^^^^^^^^^^^^^^^^
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+________________________ test_parse_invalid_versions[] _________________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_parse_invalid_versions[1.2] _______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[v1.2.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[ 1.2.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[1.2.3 ] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[01.2.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[1.02.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[1.2.03] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[-1.2.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[+1.2.3] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[1.2.3-] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_versions[1.2.3+] ______________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_versions[1.2.3-01] _____________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_parse_invalid_versions[1.2.3-alpha..1] __________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_parse_invalid_versions[1.2.3+build..1] __________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+__________________ test_parse_invalid_versions[1.2.3-alpha_1] __________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+__________________ test_parse_invalid_versions[1.2.3+build_1] __________________
+conformance_test.py:37: in test_parse_invalid_versions
+    parse_version(bad)
+solution.py:7: in parse_version
+    raise NotImplementedError
+E   NotImplementedError
+________________________ test_compare_precedence_rules _________________________
+conformance_test.py:41: in test_compare_precedence_rules
+    assert compare_versions("1.0.0", "1.0.0") == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:11: in compare_versions
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_satisfies_basic_and_logical_ops _____________________
+conformance_test.py:54: in test_satisfies_basic_and_logical_ops
+    assert satisfies("1.2.3", "1.2.3") is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_satisfies_caret_edge_cases ________________________
+conformance_test.py:63: in test_satisfies_caret_edge_cases
+    assert satisfies("1.9.9", "^1.2.3") is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_satisfies_tilde_edge_cases ________________________
+conformance_test.py:75: in test_satisfies_tilde_edge_cases
+    assert satisfies("1.2.9", "~1.2.3") is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_satisfies_prerelease_matching_rule ____________________
+conformance_test.py:84: in test_satisfies_prerelease_matching_rule
+    assert satisfies("1.2.3-alpha.1", ">=1.0.0 <2.0.0") is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_satisfies_invalid_range_raises[] _____________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_satisfies_invalid_range_raises[   ] ___________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_______________ test_satisfies_invalid_range_raises[>=1.0.0 ||] ________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_______________ test_satisfies_invalid_range_raises[|| >=1.0.0] ________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_satisfies_invalid_range_raises[==1.0.0] _________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+__________________ test_satisfies_invalid_range_raises[^1.2] ___________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_______________ test_satisfies_invalid_range_raises[>=1.0.0-01] ________________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+___________ test_satisfies_invalid_range_raises[>=1.0.0 || nonsense] ___________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+_____________ test_satisfies_invalid_range_raises[<1.0.0 nonsense] _____________
+conformance_test.py:106: in test_satisfies_invalid_range_raises
+    satisfies("1.0.0", bad_expr)
+solution.py:15: in satisfies
+    raise NotImplementedError
+E   NotImplementedError
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_parse_valid_versions - NotImplementedError
+FAILED conformance_test.py::test_parse_invalid_versions[] - NotImplementedError
+FAILED conformance_test.py::test_parse_invalid_versions[1.2] - NotImplemented...
+FAILED conformance_test.py::test_parse_invalid_versions[v1.2.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[ 1.2.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3 ] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[01.2.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.02.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.03] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[-1.2.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[+1.2.3] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3-] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3+] - NotImplemen...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3-01] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3-alpha..1] - Not...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3+build..1] - Not...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3-alpha_1] - NotI...
+FAILED conformance_test.py::test_parse_invalid_versions[1.2.3+build_1] - NotI...
+FAILED conformance_test.py::test_compare_precedence_rules - NotImplementedError
+FAILED conformance_test.py::test_satisfies_basic_and_logical_ops - NotImpleme...
+FAILED conformance_test.py::test_satisfies_caret_edge_cases - NotImplementedE...
+FAILED conformance_test.py::test_satisfies_tilde_edge_cases - NotImplementedE...
+FAILED conformance_test.py::test_satisfies_prerelease_matching_rule - NotImpl...
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[] - NotImplem...
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[   ] - NotImp...
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 ||]
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[|| >=1.0.0]
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[==1.0.0] - No...
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[^1.2] - NotIm...
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0-01]
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[>=1.0.0 || nonsense]
+FAILED conformance_test.py::test_satisfies_invalid_range_raises[<1.0.0 nonsense]
+============================== 32 failed in 0.07s ==============================
+

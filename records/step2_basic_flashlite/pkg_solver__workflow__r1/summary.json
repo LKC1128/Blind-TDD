@@ -1,0 +1,40 @@
+{
+  "run_id": "step2_basic_flashlite/pkg_solver__workflow__r1",
+  "task": "pkg_solver",
+  "mode": "workflow",
+  "model": "gemini-3.5-flash-lite",
+  "reasoning_effort": null,
+  "budget": 200000,
+  "status": "completed",
+  "reason": null,
+  "error": null,
+  "tokens": 145002,
+  "duration_sec": 38.39,
+  "workflow_status": "unconverged",
+  "conformance_ok": false,
+  "conformance_status": "failed",
+  "conformance_passed": 18,
+  "conformance_failed": 8,
+  "conformance_errors": 0,
+  "conformance_skipped": 0,
+  "conformance_missing": 0,
+  "conformance_total": 26,
+  "conformance_pass_rate": 0.6923,
+  "output": {
+    "status": "unconverged",
+    "blind_isolated": true,
+    "initial_pytest_ok": false,
+    "final_pytest_ok": false,
+    "rounds": [
+      {
+        "round": 1,
+        "action": "NO_VERDICT",
+        "pytest_ok": false
+      }
+    ],
+    "impl_diff_chars": 37405,
+    "spec_diff_chars": 4609,
+    "tokens_spent": 145002
+  },
+  "record_dir": "/home/user/opencollab-bugfix-lab/records/step2_basic_flashlite/pkg_solver__workflow__r1"
+}

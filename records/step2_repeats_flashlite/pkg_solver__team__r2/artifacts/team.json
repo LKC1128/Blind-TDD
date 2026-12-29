@@ -1,0 +1,36 @@
+{
+  "run_id": "step2_repeats_flashlite/pkg_solver__team__r2",
+  "started_at": "2026-12-16T12:46:39.911377+00:00",
+  "updated_at": "2026-12-16T12:47:28.824552+00:00",
+  "team_file": "/home/user/opencollab-bugfix-lab/team.yaml",
+  "agents": [
+    {
+      "aid": 0,
+      "role": "arbiter",
+      "parent_aid": null,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 1,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 2,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 3,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_spj_9ql5
+configfile: pytest.ini
+collecting ... collected 31 items
+
+conformance_test.py::test_parse_basic_and_sunday_normalization FAILED    [  3%]
+conformance_test.py::test_parse_wild_flags_are_literal_star_only FAILED  [  6%]
+conformance_test.py::test_parse_invalid_raises[] FAILED                  [  9%]
+conformance_test.py::test_parse_invalid_raises[* * * *] FAILED           [ 12%]
+conformance_test.py::test_parse_invalid_raises[* * * * * *] FAILED       [ 16%]
+conformance_test.py::test_parse_invalid_raises[60 * * * *] FAILED        [ 19%]
+conformance_test.py::test_parse_invalid_raises[* 24 * * *] FAILED        [ 22%]
+conformance_test.py::test_parse_invalid_raises[* * 0 * *] FAILED         [ 25%]
+conformance_test.py::test_parse_invalid_raises[* * 32 * *] FAILED        [ 29%]
+conformance_test.py::test_parse_invalid_raises[* * * 0 *] FAILED         [ 32%]
+conformance_test.py::test_parse_invalid_raises[* * * 13 *] FAILED        [ 35%]
+conformance_test.py::test_parse_invalid_raises[* * * * 8] FAILED         [ 38%]
+conformance_test.py::test_parse_invalid_raises[*/0 * * * *] FAILED       [ 41%]
+conformance_test.py::test_parse_invalid_raises[*/-1 * * * *] FAILED      [ 45%]
+conformance_test.py::test_parse_invalid_raises[5/10 * * * *] FAILED      [ 48%]
+conformance_test.py::test_parse_invalid_raises[10-5 * * * *] FAILED      [ 51%]
+conformance_test.py::test_parse_invalid_raises[1,,2 * * * *] FAILED      [ 54%]
+conformance_test.py::test_parse_invalid_raises[,1 * * * *] FAILED        [ 58%]
+conformance_test.py::test_parse_invalid_raises[0 0 * JAN *] FAILED       [ 61%]
+conformance_test.py::test_parse_invalid_raises[0 0 * * MON] FAILED       [ 64%]
+conformance_test.py::test_parse_invalid_raises[+1 * * * *] FAILED        [ 67%]
+conformance_test.py::test_next_run_strictly_after_and_tz_preserved FAILED [ 70%]
+conformance_test.py::test_next_run_vixie_dom_dow_or_semantics FAILED     [ 74%]
+conformance_test.py::test_next_run_sunday_as_7 FAILED                    [ 77%]
+conformance_test.py::test_next_run_leap_year_and_century_skip FAILED     [ 80%]
+conformance_test.py::test_next_run_month_end_rollover FAILED             [ 83%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 2 *] FAILED [ 87%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 30 2 *] FAILED [ 90%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 4 *] FAILED [ 93%]
+conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 6,9,11 *] FAILED [ 96%]
+conformance_test.py::test_next_run_non_datetime_raises_type_error FAILED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_parse_basic_and_sunday_normalization ___________________
+conformance_test.py:7: in test_parse_basic_and_sunday_normalization
+    p = parse_cron("*/15 9-17/2 1,15 1-3 5-7")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_parse_wild_flags_are_literal_star_only __________________
+conformance_test.py:18: in test_parse_wild_flags_are_literal_star_only
+    p1 = parse_cron("0 0 * * *")
+         ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+_________________________ test_parse_invalid_raises[] __________________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+______________________ test_parse_invalid_raises[* * * *] ______________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[* * * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[60 * * * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[* 24 * * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_raises[* * 0 * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[* * 32 * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_raises[* * * 0 *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[* * * 13 *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+_____________________ test_parse_invalid_raises[* * * * 8] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[*/0 * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_parse_invalid_raises[*/-1 * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_parse_invalid_raises[5/10 * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_parse_invalid_raises[10-5 * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_parse_invalid_raises[1,,2 * * * *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[,1 * * * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[0 0 * JAN *] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[0 0 * * MON] ____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+____________________ test_parse_invalid_raises[+1 * * * *] _____________________
+conformance_test.py:52: in test_parse_invalid_raises
+    parse_cron(bad)
+solution.py:10: in parse_cron
+    raise NotImplementedError
+E   NotImplementedError
+________________ test_next_run_strictly_after_and_tz_preserved _________________
+conformance_test.py:58: in test_next_run_strictly_after_and_tz_preserved
+    assert next_run("*/15 * * * *", datetime(2026, 5, 1, 10, 0, 0, tzinfo=tz)) == datetime(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_next_run_vixie_dom_dow_or_semantics ___________________
+conformance_test.py:70: in test_next_run_vixie_dom_dow_or_semantics
+    assert next_run("0 9 15 * 1", datetime(2026, 6, 1, 8, 0)) == datetime(2026, 6, 1, 9, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_next_run_sunday_as_7 ___________________________
+conformance_test.py:78: in test_next_run_sunday_as_7
+    assert next_run("30 8 * * 7", datetime(2026, 6, 6, 12, 0)) == datetime(2026, 6, 7, 8, 30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+___________________ test_next_run_leap_year_and_century_skip ___________________
+conformance_test.py:82: in test_next_run_leap_year_and_century_skip
+    assert next_run("0 0 29 2 *", datetime(2024, 2, 29, 0, 0)) == datetime(2028, 2, 29, 0, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_next_run_month_end_rollover _______________________
+conformance_test.py:89: in test_next_run_month_end_rollover
+    assert next_run("0 12 31 * *", datetime(2026, 1, 31, 12, 0)) == datetime(2026, 3, 31, 12, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+____________ test_next_run_impossible_dates_raise_fast[0 0 31 2 *] _____________
+conformance_test.py:95: in test_next_run_impossible_dates_raise_fast
+    next_run(impossible, datetime(2026, 1, 1, 0, 0))
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+____________ test_next_run_impossible_dates_raise_fast[0 0 30 2 *] _____________
+conformance_test.py:95: in test_next_run_impossible_dates_raise_fast
+    next_run(impossible, datetime(2026, 1, 1, 0, 0))
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+____________ test_next_run_impossible_dates_raise_fast[0 0 31 4 *] _____________
+conformance_test.py:95: in test_next_run_impossible_dates_raise_fast
+    next_run(impossible, datetime(2026, 1, 1, 0, 0))
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+__________ test_next_run_impossible_dates_raise_fast[0 0 31 6,9,11 *] __________
+conformance_test.py:95: in test_next_run_impossible_dates_raise_fast
+    next_run(impossible, datetime(2026, 1, 1, 0, 0))
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+_________________ test_next_run_non_datetime_raises_type_error _________________
+conformance_test.py:100: in test_next_run_non_datetime_raises_type_error
+    next_run("* * * * *", "2026-01-01")  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:14: in next_run
+    raise NotImplementedError
+E   NotImplementedError
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_parse_basic_and_sunday_normalization - NotIm...
+FAILED conformance_test.py::test_parse_wild_flags_are_literal_star_only - Not...
+FAILED conformance_test.py::test_parse_invalid_raises[] - NotImplementedError
+FAILED conformance_test.py::test_parse_invalid_raises[* * * *] - NotImplement...
+FAILED conformance_test.py::test_parse_invalid_raises[* * * * * *] - NotImple...
+FAILED conformance_test.py::test_parse_invalid_raises[60 * * * *] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_raises[* 24 * * *] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_raises[* * 0 * *] - NotImpleme...
+FAILED conformance_test.py::test_parse_invalid_raises[* * 32 * *] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_raises[* * * 0 *] - NotImpleme...
+FAILED conformance_test.py::test_parse_invalid_raises[* * * 13 *] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_raises[* * * * 8] - NotImpleme...
+FAILED conformance_test.py::test_parse_invalid_raises[*/0 * * * *] - NotImple...
+FAILED conformance_test.py::test_parse_invalid_raises[*/-1 * * * *] - NotImpl...
+FAILED conformance_test.py::test_parse_invalid_raises[5/10 * * * *] - NotImpl...
+FAILED conformance_test.py::test_parse_invalid_raises[10-5 * * * *] - NotImpl...
+FAILED conformance_test.py::test_parse_invalid_raises[1,,2 * * * *] - NotImpl...
+FAILED conformance_test.py::test_parse_invalid_raises[,1 * * * *] - NotImplem...
+FAILED conformance_test.py::test_parse_invalid_raises[0 0 * JAN *] - NotImple...
+FAILED conformance_test.py::test_parse_invalid_raises[0 0 * * MON] - NotImple...
+FAILED conformance_test.py::test_parse_invalid_raises[+1 * * * *] - NotImplem...
+FAILED conformance_test.py::test_next_run_strictly_after_and_tz_preserved - N...
+FAILED conformance_test.py::test_next_run_vixie_dom_dow_or_semantics - NotImp...
+FAILED conformance_test.py::test_next_run_sunday_as_7 - NotImplementedError
+FAILED conformance_test.py::test_next_run_leap_year_and_century_skip - NotImp...
+FAILED conformance_test.py::test_next_run_month_end_rollover - NotImplemented...
+FAILED conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 2 *]
+FAILED conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 30 2 *]
+FAILED conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 4 *]
+FAILED conformance_test.py::test_next_run_impossible_dates_raise_fast[0 0 31 6,9,11 *]
+FAILED conformance_test.py::test_next_run_non_datetime_raises_type_error - No...
+============================== 31 failed in 0.05s ==============================
+

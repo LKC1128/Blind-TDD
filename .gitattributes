@@ -1,0 +1,5 @@
+# Preserve the original whitespace of experimental outputs and patch context.
+records/*/*/solution.py -text -whitespace
+records/*/*/test_spec.py -text -whitespace
+records/*/*/conformance_output.txt -text -whitespace
+*.patch -text -whitespace

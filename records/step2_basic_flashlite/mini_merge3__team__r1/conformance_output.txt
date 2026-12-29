@@ -1,0 +1,254 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_paoudffp
+configfile: pytest.ini
+collecting ... collected 27 items
+
+conformance_test.py::test_regions[---] FAILED                            [  3%]
+conformance_test.py::test_regions[abc-abc-abc-abc] FAILED                [  7%]
+conformance_test.py::test_regions[abc-ac-abc-ac] FAILED                  [ 11%]
+conformance_test.py::test_regions[abc-ac-ac-ac] FAILED                   [ 14%]
+conformance_test.py::test_regions[ab-axb-axb-axb] FAILED                 [ 18%]
+conformance_test.py::test_regions[ab-xb-ay-xy] FAILED                    [ 22%]
+conformance_test.py::test_regions[abc-ac-aby-ay] FAILED                  [ 25%]
+conformance_test.py::test_regions[abc-axbc-ayc-axyc] FAILED              [ 29%]
+conformance_test.py::test_regions[abc-axbc-ybc-yxbc] FAILED              [ 33%]
+conformance_test.py::test_regions[abc-xbc-aby-xby] FAILED                [ 37%]
+conformance_test.py::test_regions[abc-xby-xbz-xb<<<<<<< OURS\ny\n=======\nz\n>>>>>>> THEIRS\n] FAILED [ 40%]
+conformance_test.py::test_regions[ab-axb-ayb-a<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nb] FAILED [ 44%]
+conformance_test.py::test_regions[abc-ac-axc-a<<<<<<< OURS\n=======\nx\n>>>>>>> THEIRS\nc] FAILED [ 48%]
+conformance_test.py::test_regions[abcd-ad-abxcd-a<<<<<<< OURS\n=======\nb\nx\nc\n>>>>>>> THEIRS\nd] FAILED [ 51%]
+conformance_test.py::test_regions[abcd-xd-ay-<<<<<<< OURS\nx\nd\n=======\na\ny\n>>>>>>> THEIRS\n] FAILED [ 55%]
+conformance_test.py::test_regions[abcde-axcze-aye-a<<<<<<< OURS\nx\nc\nz\n=======\ny\n>>>>>>> THEIRS\ne] FAILED [ 59%]
+conformance_test.py::test_regions[abc-apxqc-apyqc-ap<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nqc] FAILED [ 62%]
+conformance_test.py::test_regions[-pxq-pq-p<<<<<<< OURS\nx\n=======\n>>>>>>> THEIRS\nq] FAILED [ 66%]
+conformance_test.py::test_regions[abc-xby-ubv-<<<<<<< OURS\nx\n=======\nu\n>>>>>>> THEIRS\nb<<<<<<< OURS\ny\n=======\nv\n>>>>>>> THEIRS\n] FAILED [ 70%]
+conformance_test.py::test_regions[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay] FAILED [ 74%]
+conformance_test.py::test_exact[x-x-y-y] FAILED                          [ 77%]
+conformance_test.py::test_exact[x\n-x-x-x] FAILED                        [ 81%]
+conformance_test.py::test_exact[-a--a] FAILED                            [ 85%]
+conformance_test.py::test_exact[a\nb-x\nb-a\ny-x\ny] FAILED              [ 88%]
+conformance_test.py::test_exact[a-a\n-a-a\n] FAILED                      [ 92%]
+conformance_test.py::test_diff3 FAILED                                   [ 96%]
+conformance_test.py::test_unterminated_insertions FAILED                 [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_regions[---] _______________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+________________________ test_regions[abc-abc-abc-abc] _________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_________________________ test_regions[abc-ac-abc-ac] __________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_regions[abc-ac-ac-ac] __________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_________________________ test_regions[ab-axb-axb-axb] _________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+__________________________ test_regions[ab-xb-ay-xy] ___________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_________________________ test_regions[abc-ac-aby-ay] __________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_regions[abc-axbc-ayc-axyc] ________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_regions[abc-axbc-ybc-yxbc] ________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+________________________ test_regions[abc-xbc-aby-xby] _________________________
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+__ test_regions[abc-xby-xbz-xb<<<<<<< OURS\ny\n=======\nz\n>>>>>>> THEIRS\n] ___
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+___ test_regions[ab-axb-ayb-a<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nb] ___
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+____ test_regions[abc-ac-axc-a<<<<<<< OURS\n=======\nx\n>>>>>>> THEIRS\nc] _____
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[abcd-ad-abxcd-a<<<<<<< OURS\n=======\nb\nx\nc\n>>>>>>> THEIRS\nd] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[abcd-xd-ay-<<<<<<< OURS\nx\nd\n=======\na\ny\n>>>>>>> THEIRS\n] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[abcde-axcze-aye-a<<<<<<< OURS\nx\nc\nz\n=======\ny\n>>>>>>> THEIRS\ne] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[abc-apxqc-apyqc-ap<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nqc] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+______ test_regions[-pxq-pq-p<<<<<<< OURS\nx\n=======\n>>>>>>> THEIRS\nq] ______
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[abc-xby-ubv-<<<<<<< OURS\nx\n=======\nu\n>>>>>>> THEIRS\nb<<<<<<< OURS\ny\n=======\nv\n>>>>>>> THEIRS\n] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_ test_regions[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay] _
+conformance_test.py:31: in test_regions
+    assert merge3(*map(lines,(base,left,right))) == (expected,'<' in want)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_____________________________ test_exact[x-x-y-y] ______________________________
+conformance_test.py:38: in test_exact
+    assert merge3(base,left,right)==(want,False)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+____________________________ test_exact[x\n-x-x-x] _____________________________
+conformance_test.py:38: in test_exact
+    assert merge3(base,left,right)==(want,False)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+______________________________ test_exact[-a--a] _______________________________
+conformance_test.py:38: in test_exact
+    assert merge3(base,left,right)==(want,False)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_______________________ test_exact[a\nb-x\nb-a\ny-x\ny] ________________________
+conformance_test.py:38: in test_exact
+    assert merge3(base,left,right)==(want,False)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+___________________________ test_exact[a-a\n-a-a\n] ____________________________
+conformance_test.py:38: in test_exact
+    assert merge3(base,left,right)==(want,False)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+__________________________________ test_diff3 __________________________________
+conformance_test.py:41: in test_diff3
+    assert merge3('old','p\nx\nq','p\ny\nq',ours_label='L',theirs_label='R',base_label='ancestor') == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+_________________________ test_unterminated_insertions _________________________
+conformance_test.py:45: in test_unterminated_insertions
+    assert merge3('','left','right',base_label='B') == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:2: in merge3
+    raise NotImplementedError
+E   NotImplementedError
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_regions[---] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-abc-abc-abc] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-ac-abc-ac] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-ac-ac-ac] - NotImplementedError
+FAILED conformance_test.py::test_regions[ab-axb-axb-axb] - NotImplementedError
+FAILED conformance_test.py::test_regions[ab-xb-ay-xy] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-ac-aby-ay] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-axbc-ayc-axyc] - NotImplementedE...
+FAILED conformance_test.py::test_regions[abc-axbc-ybc-yxbc] - NotImplementedE...
+FAILED conformance_test.py::test_regions[abc-xbc-aby-xby] - NotImplementedError
+FAILED conformance_test.py::test_regions[abc-xby-xbz-xb<<<<<<< OURS\ny\n=======\nz\n>>>>>>> THEIRS\n]
+FAILED conformance_test.py::test_regions[ab-axb-ayb-a<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nb]
+FAILED conformance_test.py::test_regions[abc-ac-axc-a<<<<<<< OURS\n=======\nx\n>>>>>>> THEIRS\nc]
+FAILED conformance_test.py::test_regions[abcd-ad-abxcd-a<<<<<<< OURS\n=======\nb\nx\nc\n>>>>>>> THEIRS\nd]
+FAILED conformance_test.py::test_regions[abcd-xd-ay-<<<<<<< OURS\nx\nd\n=======\na\ny\n>>>>>>> THEIRS\n]
+FAILED conformance_test.py::test_regions[abcde-axcze-aye-a<<<<<<< OURS\nx\nc\nz\n=======\ny\n>>>>>>> THEIRS\ne]
+FAILED conformance_test.py::test_regions[abc-apxqc-apyqc-ap<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nqc]
+FAILED conformance_test.py::test_regions[-pxq-pq-p<<<<<<< OURS\nx\n=======\n>>>>>>> THEIRS\nq]
+FAILED conformance_test.py::test_regions[abc-xby-ubv-<<<<<<< OURS\nx\n=======\nu\n>>>>>>> THEIRS\nb<<<<<<< OURS\ny\n=======\nv\n>>>>>>> THEIRS\n]
+FAILED conformance_test.py::test_regions[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay]
+FAILED conformance_test.py::test_exact[x-x-y-y] - NotImplementedError
+FAILED conformance_test.py::test_exact[x\n-x-x-x] - NotImplementedError
+FAILED conformance_test.py::test_exact[-a--a] - NotImplementedError
+FAILED conformance_test.py::test_exact[a\nb-x\nb-a\ny-x\ny] - NotImplementedE...
+FAILED conformance_test.py::test_exact[a-a\n-a-a\n] - NotImplementedError
+FAILED conformance_test.py::test_diff3 - NotImplementedError
+FAILED conformance_test.py::test_unterminated_insertions - NotImplementedError
+============================== 27 failed in 0.04s ==============================
+

@@ -1,0 +1,217 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_2ogdfwko
+configfile: pytest.ini
+collecting ... collected 26 items
+
+conformance_test.py::test_ranges[*-10.0.0] PASSED                        [  3%]
+conformance_test.py::test_ranges[>=1.0.0, <10.0.0, !=2.0.0-1.0.0] PASSED [  7%]
+conformance_test.py::test_ranges[>1.0.0,<=2.0.0-2.0.0] PASSED            [ 11%]
+conformance_test.py::test_ranges[==1.0.0-1.0.0] PASSED                   [ 15%]
+conformance_test.py::test_ranges[^1.0.0-1.9.0] PASSED                    [ 19%]
+conformance_test.py::test_ranges[^0.2.1-0.2.9] PASSED                    [ 23%]
+conformance_test.py::test_ranges[^0.0.1-0.0.1] PASSED                    [ 26%]
+conformance_test.py::test_ranges[^0.0.0-0.0.0] PASSED                    [ 30%]
+conformance_test.py::test_graph[registry0-roots0-want0] PASSED           [ 34%]
+conformance_test.py::test_graph[registry1-roots1-None] PASSED            [ 38%]
+conformance_test.py::test_graph[registry2-roots2-want2] FAILED           [ 42%]
+conformance_test.py::test_graph[registry3-roots3-want3] PASSED           [ 46%]
+conformance_test.py::test_graph[registry4-roots4-want4] PASSED           [ 50%]
+conformance_test.py::test_graph[registry5-roots5-want5] FAILED           [ 53%]
+conformance_test.py::test_graph[registry6-roots6-None] PASSED            [ 57%]
+conformance_test.py::test_graph[registry7-roots7-want7] FAILED           [ 61%]
+conformance_test.py::test_graph[registry8-roots8-want8] FAILED           [ 65%]
+conformance_test.py::test_graph[registry9-roots9-want9] FAILED           [ 69%]
+conformance_test.py::test_graph[registry10-roots10-want10] PASSED        [ 73%]
+conformance_test.py::test_graph[registry11-roots11-want11] PASSED        [ 76%]
+conformance_test.py::test_graph[registry12-roots12-want12] PASSED        [ 80%]
+conformance_test.py::test_graph[registry13-roots13-want13] PASSED        [ 84%]
+conformance_test.py::test_graph[registry14-roots14-want14] FAILED        [ 88%]
+conformance_test.py::test_graph[registry15-roots15-want15] FAILED        [ 92%]
+conformance_test.py::test_graph[registry16-roots16-None] PASSED          [ 96%]
+conformance_test.py::test_graph[registry17-roots17-want17] FAILED        [100%]
+
+=================================== FAILURES ===================================
+______________________ test_graph[registry2-roots2-want2] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+______________________ test_graph[registry5-roots5-want5] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:213: in search
+    res = search(rest_pending, selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+______________________ test_graph[registry7-roots7-want7] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:213: in search
+    res = search(rest_pending, selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+______________________ test_graph[registry8-roots8-want8] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+______________________ test_graph[registry9-roots9-want9] ______________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+____________________ test_graph[registry14-roots14-want14] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+____________________ test_graph[registry15-roots15-want15] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+____________________ test_graph[registry17-roots17-want17] _____________________
+conformance_test.py:47: in test_graph
+    assert resolve(*args)==want
+           ^^^^^^^^^^^^^^
+solution.py:425: in resolve
+    result = search(root_obligations, {})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:252: in search
+    res = search(new_obligations, new_selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:213: in search
+    res = search(rest_pending, selected)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:202: in search
+    if validate_conflicts(selected):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:403: in validate_conflicts
+    for c_name, c_constraint in conflicts_j.items():
+                                ^^^^^^^^^^^
+E   NameError: name 'conflicts_j' is not defined
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_graph[registry2-roots2-want2] - NameError: n...
+FAILED conformance_test.py::test_graph[registry5-roots5-want5] - NameError: n...
+FAILED conformance_test.py::test_graph[registry7-roots7-want7] - NameError: n...
+FAILED conformance_test.py::test_graph[registry8-roots8-want8] - NameError: n...
+FAILED conformance_test.py::test_graph[registry9-roots9-want9] - NameError: n...
+FAILED conformance_test.py::test_graph[registry14-roots14-want14] - NameError...
+FAILED conformance_test.py::test_graph[registry15-roots15-want15] - NameError...
+FAILED conformance_test.py::test_graph[registry17-roots17-want17] - NameError...
+========================= 8 failed, 18 passed in 0.07s =========================
+

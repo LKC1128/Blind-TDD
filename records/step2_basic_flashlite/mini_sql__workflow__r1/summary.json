@@ -1,0 +1,40 @@
+{
+  "run_id": "step2_basic_flashlite/mini_sql__workflow__r1",
+  "task": "mini_sql",
+  "mode": "workflow",
+  "model": "gemini-3.5-flash-lite",
+  "reasoning_effort": null,
+  "budget": 200000,
+  "status": "completed",
+  "reason": null,
+  "error": null,
+  "tokens": 140733,
+  "duration_sec": 42.93,
+  "workflow_status": "unconverged",
+  "conformance_ok": false,
+  "conformance_status": "failed",
+  "conformance_passed": 18,
+  "conformance_failed": 13,
+  "conformance_errors": 0,
+  "conformance_skipped": 0,
+  "conformance_missing": 0,
+  "conformance_total": 31,
+  "conformance_pass_rate": 0.5806,
+  "output": {
+    "status": "unconverged",
+    "blind_isolated": true,
+    "initial_pytest_ok": false,
+    "final_pytest_ok": false,
+    "rounds": [
+      {
+        "round": 1,
+        "action": "NO_VERDICT",
+        "pytest_ok": false
+      }
+    ],
+    "impl_diff_chars": 50599,
+    "spec_diff_chars": 3121,
+    "tokens_spent": 140733
+  },
+  "record_dir": "/home/user/opencollab-bugfix-lab/records/step2_basic_flashlite/mini_sql__workflow__r1"
+}

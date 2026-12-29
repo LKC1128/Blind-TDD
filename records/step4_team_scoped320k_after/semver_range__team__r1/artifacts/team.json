@@ -1,0 +1,43 @@
+{
+  "run_id": "step4_team_scoped320k_after/semver_range__team__r1",
+  "started_at": "2026-12-17T12:24:53.480467+00:00",
+  "updated_at": "2026-12-17T12:26:18.517417+00:00",
+  "team_file": "/home/user/opencollab-bugfix-lab/team_scoped.yaml",
+  "agents": [
+    {
+      "aid": 0,
+      "role": "arbiter",
+      "parent_aid": null,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 1,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 2,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 3,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 4,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "workflow": "blind-tdd",
+  "run_id": "step2_repeats_flashlite/mini_merge3__workflow__r1",
+  "args": {
+    "max_rounds": 2,
+    "role_budget": 80000
+  },
+  "sessions": 4,
+  "tokens_spent": 134547,
+  "budget_total": 200000,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

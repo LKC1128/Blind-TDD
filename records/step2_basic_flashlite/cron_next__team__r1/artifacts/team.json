@@ -1,0 +1,36 @@
+{
+  "run_id": "step2_basic_flashlite/cron_next__team__r1",
+  "started_at": "2026-12-16T12:30:11.713141+00:00",
+  "updated_at": "2026-12-16T12:30:51.451767+00:00",
+  "team_file": "/home/user/opencollab-bugfix-lab/team.yaml",
+  "agents": [
+    {
+      "aid": 0,
+      "role": "arbiter",
+      "parent_aid": null,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 1,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 2,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 3,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    }
+  ]
+}

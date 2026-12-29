@@ -1,0 +1,108 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_r811bmis
+configfile: pytest.ini
+collecting ... collected 31 items
+
+conformance_test.py::test_query[select id from a-want0] PASSED           [  3%]
+conformance_test.py::test_query[select s from words where s = 'it''s AND'-want1] PASSED [  6%]
+conformance_test.py::test_query[select id from a where not (x=2 or g='a')-want2] PASSED [  9%]
+conformance_test.py::test_query[select id from a where x not in (4,null)-want3] PASSED [ 12%]
+conformance_test.py::test_query[select id from a where x in (null,2) or x>3 and id!=3-want4] PASSED [ 16%]
+conformance_test.py::test_query[select id from a where not (x<>2 and id<3)-want5] PASSED [ 19%]
+conformance_test.py::test_query[select id from a where x is null and id is not null-want6] PASSED [ 22%]
+conformance_test.py::test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7] PASSED [ 25%]
+conformance_test.py::test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8] PASSED [ 29%]
+conformance_test.py::test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9] PASSED [ 32%]
+conformance_test.py::test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10] PASSED [ 35%]
+conformance_test.py::test_query[select count(*),count(v),sum(v),avg(v),min(v),max(v) from z-want11] PASSED [ 38%]
+conformance_test.py::test_query[select count(*) from z group by id-want12] PASSED [ 41%]
+conformance_test.py::test_query[select count(*) from a where x<-1 having count(x)=0-want13] PASSED [ 45%]
+conformance_test.py::test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14] PASSED [ 48%]
+conformance_test.py::test_query[select g from a group by g having not(sum(x)=6)-want15] PASSED [ 51%]
+conformance_test.py::test_query[select distinct x from a order by x desc-want16] FAILED [ 54%]
+conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] FAILED [ 58%]
+conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18] FAILED [ 61%]
+conformance_test.py::test_query[select x as id from a order by id limit 2-want19] PASSED [ 64%]
+conformance_test.py::test_query[select id from a limit 0-want20] PASSED  [ 67%]
+conformance_test.py::test_query[select min(x),max(x),avg(x) from a-want21] PASSED [ 70%]
+conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] FAILED [ 74%]
+conformance_test.py::test_binding[select id from a inner join z on a.id=z.id] PASSED [ 77%]
+conformance_test.py::test_binding[select a.id from a as t] PASSED        [ 80%]
+conformance_test.py::test_binding[select missing from z] PASSED          [ 83%]
+conformance_test.py::test_binding[select x,count(*) from a] PASSED       [ 87%]
+conformance_test.py::test_binding[select x from a group by g] PASSED     [ 90%]
+conformance_test.py::test_binding[select g from a group by g having id>2] PASSED [ 93%]
+conformance_test.py::test_binding[select count(*) from z order by id] FAILED [ 96%]
+conformance_test.py::test_binding[select a.id from a left join b on id=b.id] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_query[select distinct x from a order by x desc-want16] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+E   AssertionError: assert [(2,), (None,), (4,)] == [(None,), (4,), (2,)]
+E     
+E     At index 0 diff: (2,) != (None,)
+E     
+E     Full diff:
+E       [
+E     +     (
+E     +         2,...
+E     
+E     ...Full output truncated (11 lines hidden), use '-vv' to show
+_ test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+E   AssertionError: assert [('a', None),...4), (None, 2)] == [(None, None)...ne), ('b', 4)]
+E     
+E     At index 0 diff: ('a', None) != (None, None)
+E     
+E     Full diff:
+E       [
+E     -     (
+E     -         None,...
+E     
+E     ...Full output truncated (15 lines hidden), use '-vv' to show
+_ test_query[select id from a order by x desc nulls last,id desc offset 2-want18] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+E   AssertionError: assert [(3,), (4,), (None,)] == [(1,), (None,), (2,)]
+E     
+E     At index 0 diff: (3,) != (1,)
+E     
+E     Full diff:
+E       [
+E           (
+E     -         1,...
+E     
+E     ...Full output truncated (14 lines hidden), use '-vv' to show
+_ test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+E   AssertionError: assert [('b', 2, 1), ('a', None, 1)] == [('b', 2, 1), (None, 2, 1)]
+E     
+E     At index 1 diff: ('a', None, 1) != (None, 2, 1)
+E     
+E     Full diff:
+E       [
+E           (
+E               'b',...
+E     
+E     ...Full output truncated (10 lines hidden), use '-vv' to show
+_______________ test_binding[select count(*) from z order by id] _______________
+conformance_test.py:48: in test_binding
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_binding[select a.id from a left join b on id=b.id] ____________
+conformance_test.py:48: in test_binding
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_query[select distinct x from a order by x desc-want16]
+FAILED conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17]
+FAILED conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18]
+FAILED conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22]
+FAILED conformance_test.py::test_binding[select count(*) from z order by id]
+FAILED conformance_test.py::test_binding[select a.id from a left join b on id=b.id]
+========================= 6 failed, 25 passed in 0.03s =========================
+

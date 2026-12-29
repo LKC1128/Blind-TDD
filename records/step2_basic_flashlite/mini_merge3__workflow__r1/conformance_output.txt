@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_3hh3r6jx
+configfile: pytest.ini
+collecting ... collected 27 items
+
+conformance_test.py::test_regions[---] PASSED                            [  3%]
+conformance_test.py::test_regions[abc-abc-abc-abc] PASSED                [  7%]
+conformance_test.py::test_regions[abc-ac-abc-ac] PASSED                  [ 11%]
+conformance_test.py::test_regions[abc-ac-ac-ac] PASSED                   [ 14%]
+conformance_test.py::test_regions[ab-axb-axb-axb] PASSED                 [ 18%]
+conformance_test.py::test_regions[ab-xb-ay-xy] PASSED                    [ 22%]
+conformance_test.py::test_regions[abc-ac-aby-ay] PASSED                  [ 25%]
+conformance_test.py::test_regions[abc-axbc-ayc-axyc] PASSED              [ 29%]
+conformance_test.py::test_regions[abc-axbc-ybc-yxbc] PASSED              [ 33%]
+conformance_test.py::test_regions[abc-xbc-aby-xby] PASSED                [ 37%]
+conformance_test.py::test_regions[abc-xby-xbz-xb<<<<<<< OURS\ny\n=======\nz\n>>>>>>> THEIRS\n] PASSED [ 40%]
+conformance_test.py::test_regions[ab-axb-ayb-a<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nb] PASSED [ 44%]
+conformance_test.py::test_regions[abc-ac-axc-a<<<<<<< OURS\n=======\nx\n>>>>>>> THEIRS\nc] PASSED [ 48%]
+conformance_test.py::test_regions[abcd-ad-abxcd-a<<<<<<< OURS\n=======\nb\nx\nc\n>>>>>>> THEIRS\nd] PASSED [ 51%]
+conformance_test.py::test_regions[abcd-xd-ay-<<<<<<< OURS\nx\nd\n=======\na\ny\n>>>>>>> THEIRS\n] PASSED [ 55%]
+conformance_test.py::test_regions[abcde-axcze-aye-a<<<<<<< OURS\nx\nc\nz\n=======\ny\n>>>>>>> THEIRS\ne] PASSED [ 59%]
+conformance_test.py::test_regions[abc-apxqc-apyqc-ap<<<<<<< OURS\nx\n=======\ny\n>>>>>>> THEIRS\nqc] PASSED [ 62%]
+conformance_test.py::test_regions[-pxq-pq-p<<<<<<< OURS\nx\n=======\n>>>>>>> THEIRS\nq] PASSED [ 66%]
+conformance_test.py::test_regions[abc-xby-ubv-<<<<<<< OURS\nx\n=======\nu\n>>>>>>> THEIRS\nb<<<<<<< OURS\ny\n=======\nv\n>>>>>>> THEIRS\n] PASSED [ 70%]
+conformance_test.py::test_regions[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay-xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay] PASSED [ 74%]
+conformance_test.py::test_exact[x-x-y-y] PASSED                          [ 77%]
+conformance_test.py::test_exact[x\n-x-x-x] PASSED                        [ 81%]
+conformance_test.py::test_exact[-a--a] PASSED                            [ 85%]
+conformance_test.py::test_exact[a\nb-x\nb-a\ny-x\ny] PASSED              [ 88%]
+conformance_test.py::test_exact[a-a\n-a-a\n] PASSED                      [ 92%]
+conformance_test.py::test_diff3 PASSED                                   [ 96%]
+conformance_test.py::test_unterminated_insertions PASSED                 [100%]
+
+============================== 27 passed in 0.02s ==============================
+

@@ -1,0 +1,3 @@
+ opencollab/application/_scheduler_team.py   | 26 +++++++++++-----
+ tests/workflows/test_team_agent_adoption.py | 46 +++++++++++++++++++++++++++++
+ 2 files changed, 64 insertions(+), 8 deletions(-)

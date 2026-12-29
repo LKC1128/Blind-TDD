@@ -1,0 +1,105 @@
+diff --git a/opencollab/application/_scheduler_team.py b/opencollab/application/_scheduler_team.py
+index 48de8bf2..35677e46 100644
+--- a/opencollab/application/_scheduler_team.py
++++ b/opencollab/application/_scheduler_team.py
+@@ -40,6 +40,14 @@ class _CompletedCoderChanges(NamedTuple):
+     delivery_paths: tuple[str, ...] = ()
+ 
+ 
++def _can_contribute_changes(agent: Any) -> bool:
++    """Keep the built-in coder contract and recognize custom file writers."""
++    return role_collision_key(agent.name) == "coder" or any(
++        getattr(tool, "name", None) in ("file_write", "apply_patch")
++        for tool in getattr(agent, "tools", ())
++    )
++
++
+ def _shell_state(agent: Any, env: Any) -> str:
+     """Report ``absent``, ``available``, or ``sandbox_required`` for Bash.
+ 
+@@ -556,7 +564,7 @@ class SchedulerTeamMixin:
+         scb = self.table.get(aid) if aid is not None else None
+         if (
+             not partial and scb is not None and scb.parent_aid == 0
+-            and role_collision_key(scb.agent.name) == "coder"
++            and _can_contribute_changes(scb.agent)
+             and scb.state.phase is SessionPhase.DONE
+             and self._can_adopt_agent(0)
+         ):
+@@ -604,13 +612,15 @@ class SchedulerTeamMixin:
+         async with self._adoption_lock:
+             child = self.table.get(aid)
+             captured = self._completed_coder_diffs.get(aid)
+-            if (
+-                child is None or child.parent_aid != from_aid
+-                or role_collision_key(child.agent.name) != "coder"
+-                or child.state.phase is not SessionPhase.DONE
+-                or captured is None or captured.parent_turn != self._turn_started_at.get(from_aid)
+-            ):
+-                raise ValueError("adopt_agent requires a successfully completed direct coder in this turn")
++            requirement = "adopt_agent requires a successfully completed direct coder in this turn"
++            if child is None or child.parent_aid != from_aid:
++                raise ValueError(f"{requirement}: aid={aid} is missing or not a direct child")
++            if not _can_contribute_changes(child.agent):
++                raise ValueError(f"{requirement}: role {child.agent.name!r} lacks file_write or apply_patch")
++            if child.state.phase is not SessionPhase.DONE:
++                raise ValueError(f"{requirement}: aid={aid} phase={child.state.phase.value}, expected DONE")
++            if captured is None or captured.parent_turn != self._turn_started_at.get(from_aid):
++                raise ValueError(f"{requirement}: no changes captured for aid={aid} in this turn")
+             adopted = self._adopted_coders.get(aid)
+             if adopted == captured:
+                 await self._release_adopted_retention(aid, captured.patch, captured.delivery_diff)
+diff --git a/tests/workflows/test_team_agent_adoption.py b/tests/workflows/test_team_agent_adoption.py
+index a4fa310a..ae8a54a7 100644
+--- a/tests/workflows/test_team_agent_adoption.py
++++ b/tests/workflows/test_team_agent_adoption.py
+@@ -185,3 +185,49 @@ async def test_completion_during_adoption_keeps_the_actually_delivered_receipt()
+     assert scheduler._completed_coder_diffs[7].patch == "third"
+     await scheduler.adopt_agent(0, 7)
+     assert applied == ["first", "first -> second", "second -> third"]
++
++
++@pytest.mark.parametrize("role,tool", [("implementer", "file_write"), ("spec_tester", "apply_patch")])
++async def test_custom_writer_delivers_captured_changes(tmp_path, role, tool):
++    from opencollab.adapters.worktree_pool import WorktreePool
++
++    source = tmp_path / "delivery"
++    source.mkdir()
++    target = source / "solution.py"
++    target.write_text("value = 0\n")
++    pool = WorktreePool(str(source), use_worktrees=True, enable_adoption=True)
++    scheduler, _ = _scheduler()
++    scheduler._worktree_pool = pool
++    child = scheduler.table.get(7)
++    child.agent.name = role
++    child.agent.tools = [SimpleNamespace(name=tool)]
++    try:
++        env = await pool.acquire(role)
++        scheduler._sessions[7] = SimpleNamespace(env=env)
++        await env.write_file("solution.py", "value = 42\n")
++        await scheduler._append_worktree_diff(env, "done", aid=7, role=role)
++        assert 7 in scheduler._completed_coder_diffs
++        assert target.read_text() == "value = 0\n"
++        await scheduler.adopt_agent(0, 7)
++        assert target.read_text() == "value = 42\n"
++    finally:
++        await pool.release()
++
++
++@pytest.mark.parametrize("tool,phase,partial,reason", [
++    ("file_read", SessionPhase.DONE, False, "lacks file_write or apply_patch"),
++    ("file_write", SessionPhase.STOPPED, True, "phase=stopped, expected DONE"),
++    ("apply_patch", SessionPhase.DONE, True, "no changes captured"),
++])
++async def test_custom_child_rejection_explains_reason(tool, phase, partial, reason):
++    scheduler, applied = _scheduler()
++    child = scheduler.table.get(7)
++    child.agent.name = "custom"
++    child.agent.tools = [SimpleNamespace(name=tool)]
++    child.state.set_phase(phase)
++    await scheduler._append_worktree_diff(_CapturedEnvironment("change"), "result", aid=7,
++                                          role="custom", partial=partial)
++    assert 7 not in scheduler._completed_coder_diffs
++    with pytest.raises(ValueError, match=reason):
++        await scheduler.adopt_agent(0, 7)
++    assert applied == []

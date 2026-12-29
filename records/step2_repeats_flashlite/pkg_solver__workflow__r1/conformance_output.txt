@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_9bupuob3
+configfile: pytest.ini
+collecting ... collected 26 items
+
+conformance_test.py::test_ranges[*-10.0.0] PASSED                        [  3%]
+conformance_test.py::test_ranges[>=1.0.0, <10.0.0, !=2.0.0-1.0.0] PASSED [  7%]
+conformance_test.py::test_ranges[>1.0.0,<=2.0.0-2.0.0] PASSED            [ 11%]
+conformance_test.py::test_ranges[==1.0.0-1.0.0] PASSED                   [ 15%]
+conformance_test.py::test_ranges[^1.0.0-1.9.0] PASSED                    [ 19%]
+conformance_test.py::test_ranges[^0.2.1-0.2.9] PASSED                    [ 23%]
+conformance_test.py::test_ranges[^0.0.1-0.0.1] PASSED                    [ 26%]
+conformance_test.py::test_ranges[^0.0.0-0.0.0] PASSED                    [ 30%]
+conformance_test.py::test_graph[registry0-roots0-want0] PASSED           [ 34%]
+conformance_test.py::test_graph[registry1-roots1-None] PASSED            [ 38%]
+conformance_test.py::test_graph[registry2-roots2-want2] PASSED           [ 42%]
+conformance_test.py::test_graph[registry3-roots3-want3] PASSED           [ 46%]
+conformance_test.py::test_graph[registry4-roots4-want4] PASSED           [ 50%]
+conformance_test.py::test_graph[registry5-roots5-want5] PASSED           [ 53%]
+conformance_test.py::test_graph[registry6-roots6-None] PASSED            [ 57%]
+conformance_test.py::test_graph[registry7-roots7-want7] PASSED           [ 61%]
+conformance_test.py::test_graph[registry8-roots8-want8] PASSED           [ 65%]
+conformance_test.py::test_graph[registry9-roots9-want9] PASSED           [ 69%]
+conformance_test.py::test_graph[registry10-roots10-want10] PASSED        [ 73%]
+conformance_test.py::test_graph[registry11-roots11-want11] PASSED        [ 76%]
+conformance_test.py::test_graph[registry12-roots12-want12] PASSED        [ 80%]
+conformance_test.py::test_graph[registry13-roots13-want13] PASSED        [ 84%]
+conformance_test.py::test_graph[registry14-roots14-want14] PASSED        [ 88%]
+conformance_test.py::test_graph[registry15-roots15-want15] PASSED        [ 92%]
+conformance_test.py::test_graph[registry16-roots16-None] PASSED          [ 96%]
+conformance_test.py::test_graph[registry17-roots17-want17] PASSED        [100%]
+
+============================== 26 passed in 0.01s ==============================
+

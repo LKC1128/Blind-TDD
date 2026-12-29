@@ -1,0 +1,36 @@
+{
+  "run_id": "step4_team_scoped320k_after/mini_merge3__team__r1",
+  "started_at": "2026-12-17T12:27:17.973197+00:00",
+  "updated_at": "2026-12-17T12:28:56.746014+00:00",
+  "team_file": "/home/user/opencollab-bugfix-lab/team_scoped.yaml",
+  "agents": [
+    {
+      "aid": 0,
+      "role": "arbiter",
+      "parent_aid": null,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 1,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 2,
+      "role": "implementer",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 3,
+      "role": "spec_tester",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0 -- /home/user/OpenCollab/.venv/bin/python
+rootdir: /tmp/oc_conformance_0osshwm4
+configfile: pytest.ini
+collecting ... collected 31 items
+
+conformance_test.py::test_query[select id from a-want0] PASSED           [  3%]
+conformance_test.py::test_query[select s from words where s = 'it''s AND'-want1] FAILED [  6%]
+conformance_test.py::test_query[select id from a where not (x=2 or g='a')-want2] FAILED [  9%]
+conformance_test.py::test_query[select id from a where x not in (4,null)-want3] PASSED [ 12%]
+conformance_test.py::test_query[select id from a where x in (null,2) or x>3 and id!=3-want4] FAILED [ 16%]
+conformance_test.py::test_query[select id from a where not (x<>2 and id<3)-want5] FAILED [ 19%]
+conformance_test.py::test_query[select id from a where x is null and id is not null-want6] PASSED [ 22%]
+conformance_test.py::test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7] FAILED [ 25%]
+conformance_test.py::test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8] FAILED [ 29%]
+conformance_test.py::test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9] FAILED [ 32%]
+conformance_test.py::test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10] FAILED [ 35%]
+conformance_test.py::test_query[select count(*),count(v),sum(v),avg(v),min(v),max(v) from z-want11] PASSED [ 38%]
+conformance_test.py::test_query[select count(*) from z group by id-want12] PASSED [ 41%]
+conformance_test.py::test_query[select count(*) from a where x<-1 having count(x)=0-want13] FAILED [ 45%]
+conformance_test.py::test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14] FAILED [ 48%]
+conformance_test.py::test_query[select g from a group by g having not(sum(x)=6)-want15] FAILED [ 51%]
+conformance_test.py::test_query[select distinct x from a order by x desc-want16] FAILED [ 54%]
+conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] FAILED [ 58%]
+conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18] FAILED [ 61%]
+conformance_test.py::test_query[select x as id from a order by id limit 2-want19] FAILED [ 64%]
+conformance_test.py::test_query[select id from a limit 0-want20] PASSED  [ 67%]
+conformance_test.py::test_query[select min(x),max(x),avg(x) from a-want21] PASSED [ 70%]
+conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] FAILED [ 74%]
+conformance_test.py::test_binding[select id from a inner join z on a.id=z.id] FAILED [ 77%]
+conformance_test.py::test_binding[select a.id from a as t] FAILED        [ 80%]
+conformance_test.py::test_binding[select missing from z] PASSED          [ 83%]
+conformance_test.py::test_binding[select x,count(*) from a] PASSED       [ 87%]
+conformance_test.py::test_binding[select x from a group by g] PASSED     [ 90%]
+conformance_test.py::test_binding[select g from a group by g having id>2] FAILED [ 93%]
+conformance_test.py::test_binding[select count(*) from z order by id] PASSED [ 96%]
+conformance_test.py::test_binding[select a.id from a left join b on id=b.id] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_query[select s from words where s = 'it''s AND'-want1] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:572: in execute_sql
+    w_cols = collect_columns_in_predicate(where_pred)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_________ test_query[select id from a where not (x=2 or g='a')-want2] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:572: in execute_sql
+    w_cols = collect_columns_in_predicate(where_pred)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:451: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["operand"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:447: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["left"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+___ test_query[select id from a where x in (null,2) or x>3 and id!=3-want4] ____
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:572: in execute_sql
+    w_cols = collect_columns_in_predicate(where_pred)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:449: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["right"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:447: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["left"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_________ test_query[select id from a where not (x<>2 and id<3)-want5] _________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:572: in execute_sql
+    w_cols = collect_columns_in_predicate(where_pred)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:451: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["operand"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:447: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["left"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_______ test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7] _______
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_ test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:447: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_predicate(pred["left"]))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_ test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_ test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+____ test_query[select count(*) from a where x<-1 having count(x)=0-want13] ____
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:469: in execute_sql
+    tokens = tokenize(query)
+             ^^^^^^^^^^^^^^^
+solution.py:16: in tokenize
+    raise ValueError(f"Unexpected character at pos {pos}: {query[pos:]}")
+E   ValueError: Unexpected character at pos 31: -1 having count(x)=0
+_ test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:605: in execute_sql
+    collect_exprs_in_predicate(having_pred, all_exprs)
+solution.py:1089: in collect_exprs_in_predicate
+    collect_exprs_in_operand(pred["operand"], exprs_list)
+                             ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+______ test_query[select g from a group by g having not(sum(x)=6)-want15] ______
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:605: in execute_sql
+    collect_exprs_in_predicate(having_pred, all_exprs)
+solution.py:1087: in collect_exprs_in_predicate
+    if "operand" in pred: collect_exprs_in_predicate(pred["operand"], exprs_list)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:1089: in collect_exprs_in_predicate
+    collect_exprs_in_operand(pred["operand"], exprs_list)
+                             ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+_________ test_query[select distinct x from a order by x desc-want16] __________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:651: in execute_sql
+    resolve_column_reference({"qualifier": None, "name": alias_name}, all_sources)
+solution.py:426: in resolve_column_reference
+    raise ValueError(f"Unknown column: {f'{qual}.' if qual else ''}{name}")
+E   ValueError: Unknown column: desc
+_ test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:471: in execute_sql
+    q = parser.parse_query()
+        ^^^^^^^^^^^^^^^^^^^^
+solution.py:136: in parse_query
+    raise ValueError(f"Unexpected trailing tokens: {self.peek()}")
+E   ValueError: Unexpected trailing tokens: first
+_ test_query[select id from a order by x desc nulls last,id desc offset 2-want18] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:651: in execute_sql
+    resolve_column_reference({"qualifier": None, "name": alias_name}, all_sources)
+solution.py:426: in resolve_column_reference
+    raise ValueError(f"Unknown column: {f'{qual}.' if qual else ''}{name}")
+E   ValueError: Unknown column: desc
+_________ test_query[select x as id from a order by id limit 2-want19] _________
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:471: in execute_sql
+    q = parser.parse_query()
+        ^^^^^^^^^^^^^^^^^^^^
+solution.py:136: in parse_query
+    raise ValueError(f"Unexpected trailing tokens: {self.peek()}")
+E   ValueError: Unexpected trailing tokens: 2
+_ test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22] _
+conformance_test.py:36: in test_query
+    assert execute_sql(sql,data) == want
+           ^^^^^^^^^^^^^^^^^^^^^
+solution.py:471: in execute_sql
+    q = parser.parse_query()
+        ^^^^^^^^^^^^^^^^^^^^
+solution.py:136: in parse_query
+    raise ValueError(f"Unexpected trailing tokens: {self.peek()}")
+E   ValueError: Unexpected trailing tokens: 2
+___________ test_binding[select id from a inner join z on a.id=z.id] ___________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+____________________ test_binding[select a.id from a as t] _____________________
+conformance_test.py:48: in test_binding
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_binding[select g from a group by g having id>2] _____________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:605: in execute_sql
+    collect_exprs_in_predicate(having_pred, all_exprs)
+solution.py:1089: in collect_exprs_in_predicate
+    collect_exprs_in_operand(pred["operand"], exprs_list)
+                             ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+___________ test_binding[select a.id from a left join b on id=b.id] ____________
+conformance_test.py:49: in test_binding
+    execute_sql(sql,deepcopy(T))
+solution.py:524: in execute_sql
+    on_cols = collect_columns_in_predicate(on_pred)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+solution.py:453: in collect_columns_in_predicate
+    cols.extend(collect_columns_in_operand(pred["operand"]))
+                                           ^^^^^^^^^^^^^^^
+E   KeyError: 'operand'
+=========================== short test summary info ============================
+FAILED conformance_test.py::test_query[select s from words where s = 'it''s AND'-want1]
+FAILED conformance_test.py::test_query[select id from a where not (x=2 or g='a')-want2]
+FAILED conformance_test.py::test_query[select id from a where x in (null,2) or x>3 and id!=3-want4]
+FAILED conformance_test.py::test_query[select id from a where not (x<>2 and id<3)-want5]
+FAILED conformance_test.py::test_query[SELECT A.id,v FROM a INNER JOIN b ON a.id=b.id-want7]
+FAILED conformance_test.py::test_query[select t.id,v from a as t left outer join b as u on t.id=u.id and v>=6 where v is null-want8]
+FAILED conformance_test.py::test_query[select a.id,b.v,z.v from a left join b on a.id=b.id left join z on z.id=b.id where a.id=1-want9]
+FAILED conformance_test.py::test_query[select g,count(*),count(v),sum(v) from a left join b on a.id=b.id group by g-want10]
+FAILED conformance_test.py::test_query[select count(*) from a where x<-1 having count(x)=0-want13]
+FAILED conformance_test.py::test_query[select g,avg(x) as m from a group by g having sum(x)>1 order by m desc-want14]
+FAILED conformance_test.py::test_query[select g from a group by g having not(sum(x)=6)-want15]
+FAILED conformance_test.py::test_query[select distinct x from a order by x desc-want16]
+FAILED conformance_test.py::test_query[select distinct g,x from a order by g nulls first,x desc nulls last limit 3 offset 1-want17]
+FAILED conformance_test.py::test_query[select id from a order by x desc nulls last,id desc offset 2-want18]
+FAILED conformance_test.py::test_query[select x as id from a order by id limit 2-want19]
+FAILED conformance_test.py::test_query[select g,x,count(*) from a group by g,x having count(*)>=1 order by x limit 2-want22]
+FAILED conformance_test.py::test_binding[select id from a inner join z on a.id=z.id]
+FAILED conformance_test.py::test_binding[select a.id from a as t] - Failed: D...
+FAILED conformance_test.py::test_binding[select g from a group by g having id>2]
+FAILED conformance_test.py::test_binding[select a.id from a left join b on id=b.id]
+======================== 20 failed, 11 passed in 0.24s =========================
+
