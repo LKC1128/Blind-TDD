@@ -32,7 +32,7 @@
 ## 3. 框架问题与修复（Step 3 & Step 4）
 
 - **问题根因**：OpenCollab `0d041fac` 在 `opencollab/application/_scheduler_team.py`（L559 / L609）硬编码仅允许角色名为 `coder` 的子智能体被捕获 diff 并由 `adopt_agent` 采纳，导致自定义写角色（`implementer`、`spec_tester`）运行期被拒。
-- **OpenCollab Issue**：`to be filled`
+- **OpenCollab Issue**：[RISE-X-Lab/OpenCollab#297](https://github.com/RISE-X-Lab/OpenCollab/issues/297)
 - **改进补丁（[`opencollab_fix.patch`](opencollab_fix.patch)）**：改动 2 个文件（`+64 / -8` 行），将硬编码改为按写能力判定角色。
 - **离线复现与回归**：[`repro_adopt_agent_custom_role.py`](repro_adopt_agent_custom_role.py) 0-API 复现改前报错（`0.081s`）、改后交付 `answer = 42`（`0.079s`）；通过相关 pytest 回归测试（0 失败，见 [`records/step4_evidence/pytest.log`](records/step4_evidence/pytest.log)）。
 
